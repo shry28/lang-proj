@@ -1,0 +1,6 @@
+{
+  "n_cases": 10,
+  "pass_at_1": 1.0,
+  "median_cost_usd": 0.00033,
+  "notes": "Baseline across 10 curated Python/pytest failure fixtures (mock LLM). Expand toward 40-60 cases as you add real repo bugs."
+}

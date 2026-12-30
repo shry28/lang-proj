@@ -1,0 +1,3 @@
+FAILED test_currency.py::test_format_two_decimals - AssertionError: assert '$12.5' == '$12.50'
+E   File "currency.py", line 2, in format_usd
+1 failed in 0.03s

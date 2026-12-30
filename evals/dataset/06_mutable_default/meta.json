@@ -1,0 +1,8 @@
+{
+  "id": "06_mutable_default",
+  "error_category": "mutable_default_arg",
+  "suspect_files": ["tags.py", "test_tags.py"],
+  "root_cause": "append_tag() uses a mutable default list `tags=[]` shared across invocations.",
+  "patch_explanation": "Default `tags` to `None` and initialize a new list inside the function.",
+  "golden_patch": "--- a/tags.py\n+++ b/tags.py\n@@ -1,3 +1,5 @@\n-def append_tag(tag: str, tags: list[str] = []) -> list[str]:\n+def append_tag(tag: str, tags: list[str] | None = None) -> list[str]:\n+    if tags is None:\n+        tags = []\n     tags.append(tag)\n     return tags\n"
+}

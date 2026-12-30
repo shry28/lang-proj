@@ -1,0 +1,8 @@
+{
+  "id": "05_zero_division",
+  "error_category": "zero_division",
+  "suspect_files": ["math_utils.py", "test_math_utils.py"],
+  "root_cause": "safe_ratio() divides by denominator without checking for zero.",
+  "patch_explanation": "Return 0.0 when denominator == 0.",
+  "golden_patch": "--- a/math_utils.py\n+++ b/math_utils.py\n@@ -1,2 +1,4 @@\n def safe_ratio(numerator: float, denominator: float) -> float:\n+    if denominator == 0:\n+        return 0.0\n     return numerator / denominator\n"
+}

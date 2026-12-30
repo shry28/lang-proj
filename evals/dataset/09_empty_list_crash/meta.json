@@ -1,0 +1,8 @@
+{
+  "id": "09_empty_list_crash",
+  "error_category": "empty_input",
+  "suspect_files": ["stats.py", "test_stats.py"],
+  "root_cause": "average() divides by len(values) without guarding against an empty list.",
+  "patch_explanation": "Return 0.0 when `values` is empty.",
+  "golden_patch": "--- a/stats.py\n+++ b/stats.py\n@@ -1,2 +1,4 @@\n def average(values: list[float]) -> float:\n+    if not values:\n+        return 0.0\n     return sum(values) / len(values)\n"
+}

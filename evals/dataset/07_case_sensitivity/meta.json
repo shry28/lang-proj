@@ -1,0 +1,8 @@
+{
+  "id": "07_case_sensitivity",
+  "error_category": "case_sensitivity",
+  "suspect_files": ["auth.py", "test_auth.py"],
+  "root_cause": "is_admin_role() compares role case-sensitively against 'admin'.",
+  "patch_explanation": "Normalize role with .strip().lower() before comparing.",
+  "golden_patch": "--- a/auth.py\n+++ b/auth.py\n@@ -1,2 +1,2 @@\n def is_admin_role(role: str) -> bool:\n-    return role == \"admin\"\n+    return role.strip().lower() == \"admin\"\n"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "08_boundary_condition",
+  "error_category": "boundary_condition",
+  "suspect_files": ["validators.py", "test_validators.py"],
+  "root_cause": "is_adult() uses strict `>` instead of inclusive `>=` for age 18.",
+  "patch_explanation": "Change `age > 18` to `age >= 18`.",
+  "golden_patch": "--- a/validators.py\n+++ b/validators.py\n@@ -1,2 +1,2 @@\n def is_adult(age: int) -> bool:\n-    return age > 18\n+    return age >= 18\n"
+}

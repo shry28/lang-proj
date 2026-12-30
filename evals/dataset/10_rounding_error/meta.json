@@ -1,0 +1,8 @@
+{
+  "id": "10_rounding_error",
+  "error_category": "formatting_precision",
+  "suspect_files": ["currency.py", "test_currency.py"],
+  "root_cause": "format_usd() formats with 1 decimal place (`.1f`) instead of 2 (`.2f`).",
+  "patch_explanation": "Change format specifier from `:.1f` to `:.2f`.",
+  "golden_patch": "--- a/currency.py\n+++ b/currency.py\n@@ -1,2 +1,2 @@\n def format_usd(amount: float) -> str:\n-    return f\"${amount:.1f}\"\n+    return f\"${amount:.2f}\"\n"
+}

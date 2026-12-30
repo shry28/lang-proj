@@ -1,0 +1,8 @@
+{
+  "id": "01_off_by_one",
+  "error_category": "off_by_one",
+  "suspect_files": ["pagination.py", "test_pagination.py"],
+  "root_cause": "paginate() computes start using 0-based page index (`page * page_size`) instead of 1-based (`(page - 1) * page_size`).",
+  "patch_explanation": "Subtract 1 from `page` when computing the starting slice offset.",
+  "golden_patch": "--- a/pagination.py\n+++ b/pagination.py\n@@ -1,5 +1,5 @@\n def paginate(items: list[int], page: int, page_size: int) -> list[int]:\n     \"\"\"Return 1-indexed page of items.\"\"\"\n-    start = page * page_size\n+    start = (page - 1) * page_size\n     end = start + page_size\n     return items[start:end]\n"
+}

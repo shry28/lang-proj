@@ -1,0 +1,3 @@
+FAILED test_tags.py::test_isolated_calls - AssertionError: assert ['a', 'b'] == ['b']
+E   File "tags.py", line 1, in append_tag
+1 failed in 0.03s

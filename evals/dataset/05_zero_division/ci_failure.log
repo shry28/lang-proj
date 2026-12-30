@@ -1,0 +1,3 @@
+FAILED test_math_utils.py::test_zero_denominator - ZeroDivisionError: float division by zero
+E   File "math_utils.py", line 2, in safe_ratio
+1 failed, 1 passed in 0.03s

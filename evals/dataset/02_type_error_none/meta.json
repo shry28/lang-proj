@@ -1,0 +1,8 @@
+{
+  "id": "02_type_error_none",
+  "error_category": "none_handling",
+  "suspect_files": ["users.py", "test_users.py"],
+  "root_cause": "normalize_email() calls `.strip()` without guarding against `None`.",
+  "patch_explanation": "Return empty string when `email` is `None` before stripping/lowercasing.",
+  "golden_patch": "--- a/users.py\n+++ b/users.py\n@@ -1,2 +1,4 @@\n def normalize_email(email: str | None) -> str:\n+    if email is None:\n+        return \"\"\n     return email.strip().lower()\n"
+}

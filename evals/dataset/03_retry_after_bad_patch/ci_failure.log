@@ -1,0 +1,4 @@
+FAILED test_pricing.py::test_standard_discount - AssertionError: assert -1900.0 == 80.0
+FAILED test_pricing.py::test_over_discount_clamps_to_zero - AssertionError: assert -7450.0 == 0.0
+E   File "pricing.py", line 3, in discount_price
+2 failed in 0.03s

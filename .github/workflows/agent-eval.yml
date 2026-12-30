@@ -1,0 +1,22 @@
+name: Agent Eval & Regression Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: uv sync --extra dev
+      - name: Run unit & integration tests
+        run: uv run pytest tests/ -v
+      - name: Run trajectory + deterministic outcome evals
+        run: uv run pytest evals/ -v
+      - name: Regression gate (pass@1 & +15% cost cap)
+        run: uv run python evals/check_regression.py --baseline evals/baseline.json --report reports/latest_eval.json

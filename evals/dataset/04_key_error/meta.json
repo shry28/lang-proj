@@ -1,0 +1,8 @@
+{
+  "id": "04_key_error",
+  "error_category": "key_error",
+  "suspect_files": ["profile.py", "test_profile.py"],
+  "root_cause": "get_nested_city() indexes user['address']['city'] directly, raising KeyError when keys are missing.",
+  "patch_explanation": "Use chained dict.get() calls with default 'Unknown'.",
+  "golden_patch": "--- a/profile.py\n+++ b/profile.py\n@@ -1,2 +1,2 @@\n def get_nested_city(user: dict) -> str:\n-    return user[\"address\"][\"city\"]\n+    return user.get(\"address\", {}).get(\"city\", \"Unknown\")\n"
+}
