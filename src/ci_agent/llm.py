@@ -48,12 +48,23 @@ class AgentLLM:
         llm = ChatGoogleGenerativeAI(
             model=self.settings.llm_model,
             google_api_key=self.settings.gemini_api_key,
-            temperature=0.0,
+            response_mime_type="application/json",
         )
         response = llm.invoke(
             [SystemMessage(content=system_prompt), HumanMessage(content=user_prompt)]
         )
-        content = response.content if isinstance(response.content, str) else str(response.content)
+        raw_content = response.content
+        if isinstance(raw_content, list):
+            parts = []
+            for block in raw_content:
+                if isinstance(block, dict) and "text" in block:
+                    parts.append(str(block["text"]))
+                else:
+                    parts.append(str(block))
+            content = "\n".join(parts)
+        else:
+            content = str(raw_content)
+
         usage = getattr(response, "usage_metadata", None) or {}
         total_tokens = int(usage.get("total_tokens", 0))
         if total_tokens == 0:
