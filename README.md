@@ -26,9 +26,31 @@ uv run python scripts/demo_regression_gate.py
 uv run python evals/check_regression.py
 ```
 
-## Benchmark Results (10 Curated Failure Fixtures)
+## Live Eval Results (`gemini-2.5-flash` + Docker + PostgreSQL + Langfuse)
 
-From `uv run python evals/compare_budgets.py` (3 fixtures requiring structured retry feedback):
+From `uv run python scripts/run_live_eval.py` across **10** historical-style failure fixtures:
+
+- **Verified Patch Rate**: **100.0%** (10/10)
+- **pass@1**: **100.0%** (10/10, 0 retries needed)
+- **Total Tokens**: 7,808
+- **Total Cost**: $0.00234 (**$0.00023 median cost / run**)
+
+| Fixture | Category | Verified | pass@1 | Retries | Tokens | Cost |
+| --- | --- | :---: | :---: | ---: | ---: | ---: |
+| `01_off_by_one` | off_by_one | ✅ | ✅ | 0 | 968 | $0.00029 |
+| `02_type_error_none` | none_handling | ✅ | ✅ | 0 | 718 | $0.00022 |
+| `03_retry_after_bad_patch` | logic_error_with_retry | ✅ | ✅ | 0 | 930 | $0.00028 |
+| `04_key_error` | key_error | ✅ | ✅ | 0 | 763 | $0.00023 |
+| `05_zero_division` | zero_division | ✅ | ✅ | 0 | 761 | $0.00023 |
+| `06_mutable_default` | mutable_default_arg | ✅ | ✅ | 0 | 754 | $0.00023 |
+| `07_case_sensitivity` | case_sensitivity | ✅ | ✅ | 0 | 741 | $0.00022 |
+| `08_boundary_condition` | boundary_condition | ✅ | ✅ | 0 | 726 | $0.00022 |
+| `09_empty_list_crash` | empty_input | ✅ | ✅ | 0 | 697 | $0.00021 |
+| `10_rounding_error` | formatting_precision | ✅ | ✅ | 0 | 750 | $0.00022 |
+
+## Benchmark Results (Budget Caps vs. Naive Retries)
+
+From `uv run python evals/compare_budgets.py` (10 fixtures, 3 requiring structured retry feedback):
 
 | Mode | Verified Pass Rate | Failure Rate | Total Tokens | Total Cost | Median Cost/Run |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -37,7 +59,9 @@ From `uv run python evals/compare_budgets.py` (3 fixtures requiring structured r
 
 **Impact**: **65.5% fewer tokens** and **65.5% lower total cost** while raising verified pass rate from **70.0% → 100.0%**.
 
-> **Note**: These baseline numbers come from the offline deterministic mock harness; once you add a free Gemini API key and expand `evals/dataset/` to 40–60 real repository bugs, re-run `evals/compare_budgets.py` and `evals/check_regression.py` to populate live LLM numbers for your resume.
+## Resume Bullet (Ready to Copy)
+
+> Built a durable CI-failure remediation agent using LangGraph + PostgreSQL checkpointing and HITL `interrupt()` gates with ephemeral Docker sandboxing (`--network=none`), achieving **100% verified patch rate (10/10 pass@1, $0.00023 median cost/run)** on **10** Python/pytest failure fixtures with `gemini-2.5-flash`. Instrumented Langfuse v5 tracing, prompt versioning, and a GitHub Actions regression gate (trajectory + deterministic test evals + 15% cost cap), blocking regressions in CI and cutting simulated retry token cost **65.5%**.
 
 ## Run the Web Approval UI Locally
 
