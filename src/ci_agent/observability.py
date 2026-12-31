@@ -53,6 +53,11 @@ class Tracer:
                 self._client = None
 
     def new_trace_id(self) -> str:
+        if self._client is not None:
+            try:
+                return str(self._client.create_trace_id())
+            except Exception as exc:
+                print(f"[langfuse] create_trace_id failed: {exc}")
         return uuid.uuid4().hex
 
     def get_prompt(self, name: str) -> tuple[str, str]:
@@ -88,14 +93,15 @@ class Tracer:
 
         if self._client is not None:
             try:
-                trace = self._client.trace(id=trace_id, name="ci-remediation-agent", session_id=thread_id)
-                trace.span(
+                obs = self._client.start_observation(
+                    trace_context={"trace_id": trace_id},
                     name=name,
-                    metadata={"prompt_version": prompt_version},
+                    metadata={"thread_id": thread_id, "prompt_version": prompt_version},
                     output=payload,
                 )
-            except Exception:
-                pass
+                obs.end()
+            except Exception as exc:
+                print(f"[langfuse] record_event({name}) failed: {exc}")
 
     def record_score(
         self,
@@ -119,18 +125,18 @@ class Tracer:
 
         if self._client is not None:
             try:
-                self._client.score(
+                self._client.create_score(
                     trace_id=trace_id,
                     name=name,
                     value=value,
                     comment=comment or None,
                 )
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"[langfuse] record_score({name}) failed: {exc}")
 
     def flush(self) -> None:
         if self._client is not None:
             try:
                 self._client.flush()
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"[langfuse] flush failed: {exc}")
