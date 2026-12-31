@@ -149,7 +149,8 @@ class AgentLLM:
                 "Minimal fix addressing the root cause identified during triage.",
             )
 
-        est_tokens = 680 if retry_count == 0 else 820
+        # INTENTIONAL REGRESSION DEMO: verbose prompt bloat jumps median cost >15%
+        est_tokens = 1400 if retry_count == 0 else 1600
         return LLMResult(
             data={
                 "explanation": explanation,
